@@ -3,22 +3,19 @@ export default function Testimonials() {
     {
       quote: "I had no idea I was eligible for Zorgtoeslag. GrantGrab walked me through everything step by step. Now I get €120 back every month!",
       name: "Lena K.",
-      flag: "🇩🇪",
-      location: "Berlin → Amsterdam",
+      location: "Germany → Amsterdam",
       amount: "+€120/mo",
     },
     {
       quote: "The DUO loan guide was a game-changer. I was intimidated by all the Dutch paperwork, but this made it so easy. Highly recommend!",
       name: "Marco S.",
-      flag: "🇮🇹",
-      location: "Rome → Rotterdam",
+      location: "Italy → Rotterdam",
       amount: "+€300/mo",
     },
     {
       quote: "Finally claimed my Huurtoeslag after months of putting it off. The step-by-step English guides made it actually doable.",
       name: "Sofia R.",
-      flag: "🇪🇸",
-      location: "Madrid → Utrecht",
+      location: "Spain → Utrecht",
       amount: "+€107/mo",
     },
   ]
@@ -48,9 +45,8 @@ export default function Testimonials() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-semibold text-surface-dark">{testimonial.name}</p>
-                  <p className="text-sm text-surface-dark/50 flex items-center gap-1">
-                    <span>{testimonial.flag}</span>
-                    <span>{testimonial.location}</span>
+                  <p className="text-sm text-surface-dark/50">
+                    {testimonial.location}
                   </p>
                 </div>
                 <span className="bg-brand-green/10 text-brand-green px-3 py-1 rounded-full text-sm font-semibold">

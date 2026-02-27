@@ -8,13 +8,13 @@ export default function Hero() {
     <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto text-center">
         {/* Social Proof Pill */}
-        <div className="inline-flex items-center gap-2 bg-white border border-border rounded-full px-4 py-2 mb-8 shadow-sm">
-          <div className="flex -space-x-1">
-            <span className="text-lg">🇩🇪</span>
-            <span className="text-lg">🇮🇹</span>
-            <span className="text-lg">🇪🇸</span>
-            <span className="text-lg">🇫🇷</span>
-            <span className="text-lg">🇵🇱</span>
+        <div className="inline-flex items-center gap-3 bg-white border border-border rounded-full px-4 py-2 mb-8 shadow-sm">
+          <div className="flex -space-x-2">
+            <div className="w-6 h-6 rounded-full bg-blue-400 border-2 border-white"></div>
+            <div className="w-6 h-6 rounded-full bg-green-400 border-2 border-white"></div>
+            <div className="w-6 h-6 rounded-full bg-yellow-400 border-2 border-white"></div>
+            <div className="w-6 h-6 rounded-full bg-red-400 border-2 border-white"></div>
+            <div className="w-6 h-6 rounded-full bg-purple-400 border-2 border-white"></div>
           </div>
           <span className="text-sm text-surface-dark/70 font-medium">
             Join 2,800+ students claiming their benefits
