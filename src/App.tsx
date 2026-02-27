@@ -1,26 +1,30 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import MoneyCounter from './components/MoneyCounter'
-import Testimonials from './components/Testimonials'
-import HowItWorks from './components/HowItWorks'
-import Levels from './components/Levels'
-import Pricing from './components/Pricing'
-import Footer from './components/Footer'
+import { Routes, Route } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './components/ProtectedRoute'
+import LandingPage from './pages/LandingPage'
+import LoginPage from './pages/LoginPage'
+import SuccessPage from './pages/SuccessPage'
+import AppPage from './pages/AppPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   return (
-    <div className="min-h-screen bg-surface-light">
-      <Navbar />
-      <main>
-        <Hero />
-        <MoneyCounter />
-        <Testimonials />
-        <HowItWorks />
-        <Levels />
-        <Pricing />
-      </main>
-      <Footer />
-    </div>
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/success" element={<SuccessPage />} />
+        <Route
+          path="/app"
+          element={
+            <ProtectedRoute>
+              <AppPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </AuthProvider>
   )
 }
 

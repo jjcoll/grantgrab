@@ -1,4 +1,9 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
 export default function Pricing() {
+  const { user, hasPaid } = useAuth()
+
   const features = [
     "Personalized eligibility check",
     "Step-by-step English guides for all benefits",
@@ -44,14 +49,21 @@ export default function Pricing() {
           </div>
 
           {/* CTA Button */}
-          <a
-            href="https://buy.stripe.com/placeholder"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full bg-brand-green hover:bg-brand-green-hover text-white py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
-          >
-            Get instant access →
-          </a>
+          {user && hasPaid ? (
+            <Link
+              to="/app"
+              className="block w-full bg-brand-green hover:bg-brand-green-hover text-white py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
+            >
+              Go to Dashboard →
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="block w-full bg-brand-green hover:bg-brand-green-hover text-white py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
+            >
+              Get instant access →
+            </Link>
+          )}
 
           {/* Guarantee */}
           <p className="text-sm text-surface-dark/50 mt-4">

@@ -1,17 +1,26 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import { logOut } from '../lib/firebase'
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { user, hasPaid } = useAuth()
+
+  const handleLogout = async () => {
+    await logOut()
+    setIsMenuOpen(false)
+  }
 
   return (
     <nav className="sticky top-0 z-50 bg-surface-light/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="#" className="flex items-center text-xl font-bold">
+          <Link to="/" className="flex items-center text-xl font-bold">
             <span className="text-surface-dark">Grant</span>
             <span className="text-brand-green">Grab</span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
@@ -26,13 +35,49 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* CTA Button */}
-          <a
-            href="#pricing"
-            className="hidden md:inline-flex items-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all hover:scale-105 hover:shadow-lg"
-          >
-            Claim your grants <span aria-hidden="true">→</span>
-          </a>
+          {/* Right Side */}
+          <div className="hidden md:flex items-center gap-4">
+            {user ? (
+              <>
+                {hasPaid ? (
+                  <Link
+                    to="/app"
+                    className="inline-flex items-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all hover:scale-105 hover:shadow-lg"
+                  >
+                    Go to Dashboard <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all hover:scale-105 hover:shadow-lg"
+                  >
+                    Complete Purchase <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+                <button
+                  onClick={handleLogout}
+                  className="text-sm text-surface-dark/60 hover:text-surface-dark transition-colors"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="text-surface-dark/70 hover:text-surface-dark transition-colors font-medium"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all hover:scale-105 hover:shadow-lg"
+                >
+                  Get access <span aria-hidden="true">→</span>
+                </Link>
+              </>
+            )}
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -75,13 +120,54 @@ export default function Navbar() {
               >
                 Pricing
               </a>
-              <a
-                href="#pricing"
-                onClick={() => setIsMenuOpen(false)}
-                className="inline-flex items-center justify-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all"
-              >
-                Claim your grants <span aria-hidden="true">→</span>
-              </a>
+
+              {user ? (
+                <>
+                  <div className="py-2">
+                    <span className="text-surface-dark font-medium">{user.displayName}</span>
+                  </div>
+                  {hasPaid ? (
+                    <Link
+                      to="/app"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="inline-flex items-center justify-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all"
+                    >
+                      Go to Dashboard <span aria-hidden="true">→</span>
+                    </Link>
+                  ) : (
+                    <Link
+                      to="/login"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="inline-flex items-center justify-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all"
+                    >
+                      Complete Purchase <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                  <button
+                    onClick={handleLogout}
+                    className="text-surface-dark/60 hover:text-surface-dark transition-colors font-medium text-left"
+                  >
+                    Log out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-surface-dark/70 hover:text-surface-dark transition-colors font-medium"
+                  >
+                    Sign in
+                  </Link>
+                  <Link
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="inline-flex items-center justify-center gap-1 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-2.5 rounded-button font-semibold transition-all"
+                  >
+                    Get access <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         )}

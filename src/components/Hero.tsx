@@ -1,4 +1,9 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
 export default function Hero() {
+  const { user, hasPaid } = useAuth()
+
   return (
     <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto text-center">
@@ -30,15 +35,22 @@ export default function Hero() {
         </p>
 
         {/* CTA Button */}
-        <a
-          href="https://buy.stripe.com/placeholder"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
-        >
-          Start claiming <span aria-hidden="true">→</span>
-          <span className="ml-1 text-white/80 font-normal">€9.99 one-time</span>
-        </a>
+        {user && hasPaid ? (
+          <Link
+            to="/app"
+            className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
+          >
+            Go to Dashboard <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl"
+          >
+            Start claiming <span aria-hidden="true">→</span>
+            <span className="ml-1 text-white/80 font-normal">€9.99 one-time</span>
+          </Link>
+        )}
 
         {/* Trust Indicators */}
         <div className="flex flex-wrap items-center justify-center gap-6 mt-10 text-sm text-surface-dark/60">

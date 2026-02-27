@@ -1,4 +1,9 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+
 export default function Footer() {
+  const { user, hasPaid } = useAuth()
+
   return (
     <footer className="bg-surface-dark py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto text-center">
@@ -10,22 +15,29 @@ export default function Footer() {
           Join thousands of international students who are claiming what's rightfully theirs.
         </p>
 
-        <a
-          href="https://buy.stripe.com/placeholder"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl mb-12"
-        >
-          Start claiming now →
-        </a>
+        {user && hasPaid ? (
+          <Link
+            to="/app"
+            className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl mb-12"
+          >
+            Go to Dashboard →
+          </Link>
+        ) : (
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-8 py-4 rounded-button font-bold text-lg transition-all hover:scale-105 hover:shadow-xl mb-12"
+          >
+            Start claiming now →
+          </Link>
+        )}
 
         {/* Divider */}
         <div className="border-t border-white/10 pt-8">
           {/* Logo */}
-          <div className="flex items-center justify-center text-xl font-bold mb-4">
+          <Link to="/" className="inline-flex items-center justify-center text-xl font-bold mb-4">
             <span className="text-white">Grant</span>
             <span className="text-brand-green-light">Grab</span>
-          </div>
+          </Link>
 
           {/* Made with love */}
           <p className="text-white/40 text-sm">
