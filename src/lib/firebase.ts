@@ -26,9 +26,14 @@ export async function logOut(): Promise<void> {
 
 export async function getHasPaidClaim(): Promise<boolean> {
   const user = auth.currentUser
-  if (!user) return false
+  if (!user) {
+    console.log('[Firebase] getHasPaidClaim: No current user')
+    return false
+  }
 
   const tokenResult = await user.getIdTokenResult()
+  console.log('[Firebase] Token claims:', tokenResult.claims)
+  console.log('[Firebase] hasPaid value:', tokenResult.claims.hasPaid)
   return tokenResult.claims.hasPaid === true
 }
 
