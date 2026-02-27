@@ -17,26 +17,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [hasPaid, setHasPaid] = useState(false)
 
   const refreshPaymentStatus = async () => {
-    console.log('[AuthContext] refreshPaymentStatus called')
     if (auth.currentUser) {
-      console.log('[AuthContext] Forcing token refresh...')
       await auth.currentUser.getIdToken(true)
       const paid = await getHasPaidClaim()
-      console.log('[AuthContext] After refresh, hasPaid:', paid)
       setHasPaid(paid)
-    } else {
-      console.log('[AuthContext] No current user to refresh')
     }
   }
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      console.log('[AuthContext] onAuthStateChanged:', user ? user.email : 'null')
       setUser(user)
 
       if (user) {
         const paid = await getHasPaidClaim()
-        console.log('[AuthContext] Initial hasPaid check:', paid)
         setHasPaid(paid)
       } else {
         setHasPaid(false)
